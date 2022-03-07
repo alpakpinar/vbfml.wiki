@@ -1,3 +1,41 @@
+# Grid search on HTCondor
+
+Using the `vbfml` source code, parallelized grid search can be executed using multiple job submissions to HTCondor GPU nodes. This can be done by using the `gridsearch search` command, where the parameter space is specified by `param_grid` parameter within the script.
+
+## Workflow
+
+`gridsearch search` command will do two things in sequence:
+- For each combination of parameters in the `param_grid`, it will set up and save a model in the working area, together with the training and validation sequences.
+- Then, it will submit training jobs using HTCondor for each model created, and once the training is finished, it will receive back the trained model directory as output.
+
+This command can be executed as following:
+
+```
+cd scripts/
+./gridsearch --tag <job_tag> search 
+```
+
+The `<job_tag>` parameter will be used to identify a unique identifier for the job, and the working area will be named as `gridsearch_{job_tag}`. Every model and the training results will be saved under that directory.
+
+`gridsearch` script takes a number of additional arguments. Some important arguments are:
+
+- `--dryrun`: If this flag is specified, all job files will be created but no submission will be done.
+- `--test`: If this flag is specified, only `5` jobs will be prepared and submitted for testing.
+
+An example command would be:
+
+```
+# Prepare all job files, but do not submit!
+./gridsearch --tag <job_tag> search --dryrun
+```
+
+For more arguments, user should consult:
+
+```
+./gridsearch --help
+./gridsearch search --help
+``` 
+
 # Training a model on HTCondor
 
 Using the `mlsubmit` Python3 executable, a previously set up training area could be run on an HTCondor GPU node. The workflow for this is described below. Please note that this is **only supported on LXPlus machines** for the time being.
