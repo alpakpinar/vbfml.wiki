@@ -14,11 +14,12 @@ python -m venv ${ENVNAME}
 # Type "deactivate" to get out of the environment at any time
 source ${ENVNAME}/bin/activate
 
+git clone git@github.com:alpakpinar/vbfml.git
+pip install -e vbfml
+
 # Add your new virtual env packages to PYTHONPATH
 export PYTHONPATH=/path/to/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
 
-git clone git@github.com:alpakpinar/vbfml.git
-pip install -e vbfml
 # And you are good to go!
 cd vbfml/vbfml
 ```
