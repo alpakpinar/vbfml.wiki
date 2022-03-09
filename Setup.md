@@ -1,0 +1,24 @@
+## Setup on LXPlus
+
+The `vbfml` code can be set up as follows on an LXPlus machine. We source a Python3.9 virtual environment, and install the `vbfml` package and it's dependencies on top of that.
+
+```
+# Source the python3.9 environment on lxplus
+source /cvmfs/sft.cern.ch/lcg/views/LCG_101swan/x86_64-centos7-gcc8-opt/setup.sh
+
+# Create a Python virtual environment to make your life easier
+cd /path/to/your/working/area
+ENVNAME="vbfmlenv"
+python -m venv ${ENVNAME}
+
+# Type "deactivate" to get out of the environment at any time
+source ${ENVNAME}/bin/activate
+
+# Add your new virtual env packages to PYTHONPATH
+export PYTHONPATH=/path/to/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
+
+git clone git@github.com:alpakpinar/vbfml.git
+pip install -e vbfml
+# And you are good to go!
+cd vbfml/vbfml
+```
