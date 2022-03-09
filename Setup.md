@@ -23,3 +23,25 @@ export PYTHONPATH=/path/to/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
 # And you are good to go!
 cd vbfml/vbfml
 ```
+
+To easily set up the working environment after the initial set up, it is handy to set up a function in your `.bash_profile` or `.bashrc` to source the virtual environment and add it to the Python's search path. Here is an example:
+
+```
+# In ~/.bash_profile
+# Note that you might need to update the paths to your vbfmlenv directory!
+function vbfmlsetup {
+  source /cvmfs/sft.cern.ch/lcg/views/LCG_101swan/x86_64-centos7-gcc8-opt/setup.sh
+  source ~/vbfmlenv/bin/activate
+  cd ~/vbfml/vbfml
+  export PYTHONPATH=~/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
+}
+```
+
+And when you log in to an LXPlus machine, you can simply execute:
+
+```
+vbfmlsetup
+```
+
+ 
+
