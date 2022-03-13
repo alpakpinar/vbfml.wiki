@@ -1,3 +1,3 @@
 Welcome to the vbfml wiki!
 
-Latest stable release is `v0.1.0`. Follow the wiki menu for details on specific topics.
+Latest release is `v0.2.0`. Follow the wiki menu for details and documentation on specific topics.
