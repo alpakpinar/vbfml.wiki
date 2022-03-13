@@ -11,7 +11,7 @@ Once a model is trained, `make_predictions.py` script could be used by giving it
 The script can be executed as follows:
 ```
 cd vbfml/scripts
-./make_predictions.py "my_input_files*.root" <path_to_model>
+./make_predictions.py predict "my_input_files*.root" <path_to_model>
 ```
 
 The script will save several histograms under the `plots/predictions` directory on the specified model directory.
