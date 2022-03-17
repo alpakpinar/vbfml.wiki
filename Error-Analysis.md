@@ -7,11 +7,13 @@ Asking these types of questions can lead to a better understanding of the model 
 
 ## Making Predictions
 
-The first thing to do is to load the pre-trained model, make predictions on some data, and save all the information. This is achieved via the `predict` command, as follows:
+The first thing to do is to load the pre-trained model, make predictions on some data, and save all the information. The predictions will only be done on the **validation** set, so that the model is not evaluated on the data it has been trained on. This is achieved via the `predict` command, as follows:
 
 ```
-./err_analysis predict /path/to/input.root /path/to/training/dir 
+./err_analysis predict /path/to/input.root /path/to/training/dir -t "jobTag"
 ```
+Note that the `-t` or `--tag` argument must be given to the script to identify the job. This way, the output directory will be named as `predictions_<jobTag>`.
+
 
 This command will save the predictions and other necessary variables (e.g. image pixels) into a sub-directory within `path/to/training/dir`. Note that currently only a single ROOT file is supported as input. `predict` command also has a `-n` or `--n-events` (defaulting to 10000) option, which specifies the maximum number of events that the script will read from the input ROOT file.
 
@@ -37,3 +39,11 @@ This can be achieved with the `average` command, as follows:
 
 This script will compute, and plot the average `QCD V` and `EWK V` image for events where `quantity_name > threshold`. Note that similar to the `plot` command, it must be pointed to the sub-directory created by the `predict` command earlier.
 
+## Evaluating A Model
+
+The `err_analysis` script can also be used to run the pre-trained model on a full training or validation (default) sequence, to see the resulting loss and accuracy. This can be done with the `evaluate` command as follows:
+
+```
+./err_analysis evaluate /path/to/model/dir -s validation
+```
+In this example, since `-s validation` is given to the script, model will be run on the validation set. 
