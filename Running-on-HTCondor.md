@@ -1,11 +1,19 @@
 ## Grid search on HTCondor
 
-Using the `vbfml` source code, parallelized grid search can be executed using multiple job submissions to HTCondor GPU nodes. This can be done by using the `gridsearch search` command, where the parameter space is specified by `param_grid` parameter within the script.
+Using the `vbfml` source code, parallelized grid search can be executed using multiple job submissions to HTCondor GPU nodes. This can be done by using the `gridsearch search` command.
 
-### Workflow
+### Specifying The Parameter Grid
+
+To specify the set of parameters the user wants to perform grid search on, a `param_grid.yml` should be prepared, where the set of parameters will be listed under a branch called `param_grid`. This file is typically located at `config/gridsearch` directory, and can be directly modified there. If the user wants to use a different `.yml` file with a different path, this new path can be specified to the `search` script via the `-p` option as follows:
+
+```
+./gridsearch ... search ... -p /path/to/param_grid.yml
+```
+
+### Execution
 
 `gridsearch search` command will do two things in sequence:
-- For each combination of parameters in the `param_grid`, it will set up and save a model in the working area, together with the training and validation sequences.
+- For each combination of parameters in the parameter grid, it will set up and save a model in the working area, together with the training and validation sequences.
 - Then, it will submit training jobs using HTCondor for each model created, and once the training is finished, it will receive back the trained model directory as output.
 
 This command can be executed as following:
@@ -19,6 +27,8 @@ The `<job_tag>` parameter will be used to identify a unique identifier for the j
 
 `gridsearch` script takes a number of additional arguments. Some important arguments are:
 
+- `-i` : Path to the input directory containing the ROOT files.
+- `-n` : Number of epochs for the training, defaults to 20.
 - `--dryrun`: If this flag is specified, all job files will be created but no submission will be done.
 - `--test`: If this flag is specified, only `5` jobs will be prepared and submitted for testing.
 
@@ -26,7 +36,7 @@ An example command would be:
 
 ```
 # Prepare all job files, but do not submit!
-./gridsearch --tag <job_tag> search --dryrun
+./gridsearch -i /path/to/dir/with/root/files --tag <job_tag> search --dryrun
 ```
 
 For more arguments, user should consult:
