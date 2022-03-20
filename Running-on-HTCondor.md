@@ -1,8 +1,8 @@
-# Grid search on HTCondor
+## Grid search on HTCondor
 
 Using the `vbfml` source code, parallelized grid search can be executed using multiple job submissions to HTCondor GPU nodes. This can be done by using the `gridsearch search` command, where the parameter space is specified by `param_grid` parameter within the script.
 
-## Workflow
+### Workflow
 
 `gridsearch search` command will do two things in sequence:
 - For each combination of parameters in the `param_grid`, it will set up and save a model in the working area, together with the training and validation sequences.
@@ -36,28 +36,26 @@ For more arguments, user should consult:
 ./gridsearch search --help
 ``` 
 
-# Training a model on HTCondor
+## Training a model on HTCondor
 
-Using the `mlsubmit` Python3 executable, a previously set up training area could be run on an HTCondor GPU node. The workflow for this is described below. Please note that this is **only supported on LXPlus machines** for the time being.
+Using the `mlsubmit` Python3 executable, a model (as specified in the model configuration `yml` file) can be set up in a specified training area, and a job can be submitted to HTCondor nodes for running training. Please note that this is **only supported on LXPlus machines** for the time being. The workflow is described below.
 
-## Workflow
-To run the training on GPU condor nodes, the user needs to execute two steps.
-
-First, set up the working area using `train.py` Python3 script, located under the `scripts` directory. User can execute:
+### Workflow
+To run the training on HTCondor nodes, first the model needs to be compiled and saved to a training area, together with the training and validation sequence objects. Then, the submission will be done to a HTCondor node for the training. `mlsubmit` command achieves both of these with a single call as follows:
 
 ```
-cd vbfml/scripts
-./train.py --tag <job_tag> setup --model-config <path_to_model_config.yml> <other_args>
+cd execute/
+./mlsubmit -i /path/to/dir/with/root/files -m /path/to/model/config --name "job_name"
 ```
 
-This command will compile and save the neural network model, together with the training and validation sequences saved in `pickle` format. The `--model-config` should be the path to one of the model configuration files located under `config` directory, depending on which neural network architecture is going to be set up.
+`mlsubmit` must be pointed to the directory where the ROOT files are located, using the `-i` flag. The model configuration .yml file should be specified with the `-m` flag. The `--name` flag specifies the unique name for this job, which will be used to name the output directory.
 
-After this has been done, `mlsubmit` can be executed for submission to Condor nodes, as follows:
+`mlsubmit` accepts some additional optional arguments, including the following:
 
-```
-cd vbfml/execute
-./mlsubmit <path_to_training_directory> --jobname <job_name> <other_args>
-``` 
-The `mlsubmit` script **must** be pointed to the training directory, which was set up in the previous step. This way, the executable will pack the `vbfml` repository, together with the contents of this training directory, and send it to HTCondor GPU nodes for processing. The `--jobname` argument is used to identify a unique tag for this submission job. 
+- `-n`: This is the number of epochs for training, defaults to 20.
+- `--dryrun`: Dry run, creates the data and submission files, but won't actually submit to HTCondor.
+- `--overwrite`: If a training directory with the same name exists, `mlsubmit` will raise a `RuntimeError` by default, refusing to overwrite the existing directory. If this flag is specified, it will instead overwrite the directory.
+ 
+For more command line options, the user can consult the output of `./mlsubmit --help`.
 
-`mlsubmit` also accepts a `--dry` argument, which is used for dry run cases, where the job submission files will be created but the actual submission is not done. For more details on possible command line arguments, the user can take a look at the output of `./mlsubmit --help`.
+Submission data will be saved under a sub-directory of `submission` directory. To see the status of the jobs, the user can execute `condor_q`.
