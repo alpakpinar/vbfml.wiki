@@ -10,12 +10,25 @@ Asking these types of questions can lead to a better understanding of the model 
 The first thing to do is to load the pre-trained model, make predictions on some data, and save all the information. The predictions will only be done on the **validation** set, so that the model is not evaluated on the data it has been trained on. This is achieved via the `predict` command, as follows:
 
 ```
-./err_analysis predict /path/to/input.root /path/to/training/dir -t "jobTag"
+./err_analysis predict -i /path/to/input.root -m /path/to/training/dir --tag "jobTag"
 ```
 Note that the `-t` or `--tag` argument must be given to the script to identify the job. This way, the output directory will be named as `predictions_<jobTag>`.
 
 
-This command will save the predictions and other necessary variables (e.g. image pixels) into a sub-directory within `path/to/training/dir`. Note that currently only a single ROOT file is supported as input. `predict` command also has a `-n` or `--n-events` (defaulting to 10000) option, which specifies the maximum number of events that the script will read from the input ROOT file.
+This command will save the predictions and other high-level features (e.g. mjj) within a cache in a sub-directory within `path/to/training/dir`. This cache can be later loaded into the program for the `plot` command. 
+
+Note that in order to save image pixels as a separate cache, the user needs to specify `--save-images` flag when running the `predict` command. If the user is planning to use `average` command later in the pipeline, the images are needed and this flag should be specified. 
+
+### Support For Multiple Files
+In the `v0.3.x` releases, `predict` command can be run on either a single ROOT file, or multiple ROOT files at once. Running on multiple ROOT files is possible via specifying a wildcard pattern to `-i` command line option, for example:
+
+```
+./err_analysis predict -i '/path/to/inputs/*pattern*.root' ...
+``` 
+
+The command will process any file that matches this input pattern.
+
+**Note:** Please note that if you are using wildcards, make sure to specify `-i` option within single quotes, as can be seen in the example above.
 
 ## Plotting the Predictions
 
