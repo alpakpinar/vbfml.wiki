@@ -1,6 +1,10 @@
 ## Setup on LXPlus
 
-The `vbfml` code can be set up as follows on an LXPlus machine. We source a Python3.9 virtual environment, and install the `vbfml` package and it's dependencies on top of that.
+The `vbfml` code can be set up as follows on an LXPlus machine. We source a Python3.9 virtual environment, and install the `vbfml` package and it's dependencies on top of that. Regarding the ML library dependencies, please see the note below.
+
+### Initial Setup
+
+While installing the `vbfml` package for the first time, the following workflow should be followed:
 
 ```
 # Source the python3.9 environment on lxplus
@@ -14,6 +18,7 @@ python -m venv ${ENVNAME}
 # Type "deactivate" to get out of the environment at any time
 source ${ENVNAME}/bin/activate
 
+# Clone the vbfml repository and install the dependencies
 git clone git@github.com:alpakpinar/vbfml.git
 pip install -e vbfml
 
@@ -24,7 +29,9 @@ export PYTHONPATH=/path/to/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
 cd vbfml/vbfml
 ```
 
-To easily set up the working environment after the initial set up, it is handy to set up a function in your `.bash_profile` or `.bashrc` to source the virtual environment and add it to the Python's search path. Here is an example:
+### Setup for Reuse
+
+To easily set up the working environment after the initial setup, the user just needs to source the two virtual environments and include the `vbfmlenv` in the `PYTHONPATH` variable. It is handy to set up a function in `.bash_profile` or `.bashrc` to handle these tasks. Here is an example:
 
 ```
 # In ~/.bash_profile
