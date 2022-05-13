@@ -28,7 +28,8 @@ To easily set up the working environment after the initial set up, it is handy t
 
 ```
 # In ~/.bash_profile
-# Note that you need to update the "/path/to" placeholder paths according to your vbfml/vbfmlenv directory structure!
+# Note that you need to update the "/path/to" placeholder paths 
+# according to your vbfml/vbfmlenv directory structure!
 function vbfmlsetup {
   source /cvmfs/sft.cern.ch/lcg/views/LCG_101swan/x86_64-centos7-gcc8-opt/setup.sh
   source /path/to/vbfmlenv/bin/activate
@@ -42,5 +43,11 @@ And when you log in to an LXPlus machine, you can simply execute this command to
 ```
 vbfmlsetup
 ```
+
+## Note on ML Dependencies
+
+During the initial `vbfml` setup, the list of packages to be installed on top of the packages found in `LCG_101swan` environment are listed in [this](https://github.com/alpakpinar/vbfml/blob/main/requirements.txt) file. Note that in this file, requirements like `tensorflow`, `torch` and `xgboost` are **not** included. This is done on purpose, since these packages are already included in the `LCG_101swan` environment, and we're simply using the versions available on that environment, rather than re-installing them.
+
+The list of packages included in `LCG_101swan` environment and their versions are listed in [this](https://lcginfo.cern.ch/release_packages/x86_64-centos7-gcc8-opt/101swan/) link.
  
 
