@@ -28,20 +28,19 @@ To easily set up the working environment after the initial set up, it is handy t
 
 ```
 # In ~/.bash_profile
-# Note that you might need to update the paths to your vbfmlenv directory!
+# Note that you need to update the "/path/to" placeholder paths according to your vbfml/vbfmlenv directory structure!
 function vbfmlsetup {
   source /cvmfs/sft.cern.ch/lcg/views/LCG_101swan/x86_64-centos7-gcc8-opt/setup.sh
-  source ~/vbfmlenv/bin/activate
-  cd ~/vbfml/vbfml
-  export PYTHONPATH=~/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
+  source /path/to/vbfmlenv/bin/activate
+  cd /path/to/vbfml/vbfml
+  export PYTHONPATH=/path/to/vbfmlenv/lib/python3.9/site-packages:${PYTHONPATH}
 }
 ```
 
-And when you log in to an LXPlus machine, you can simply execute:
+And when you log in to an LXPlus machine, you can simply execute this command to set up the environment:
 
 ```
 vbfmlsetup
 ```
-
  
 
