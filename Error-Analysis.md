@@ -70,5 +70,24 @@ The function `compare-hist` allow to plot simultaneously multiple training loss,
 ```
 
 `-i` should give the path to the model were the `history.pkl` file is. 
-`-n` or `--number-epochs` tells how many epochs you want to plot starting from the end. In the example above, the plot contains the five last epochs of the 3 models. The default value is 10 epochs
+
+`-n` or `--number-epochs` tells how many epochs you want to plot starting from the end. In the example above, the plot contains the five last epochs of the 3 models. The default value is 10 epochs.
+
 The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s`or `--save-names` is optional.
+
+## ROC curve 
+
+The code allow to plot ROC curve (and AUC) of a model out of the selected events from `predict` function. You can plot several roc curve in the same graph in order to compare them. For that purpose, 2 functions are implemented : `roc` to compute the roc data for one model and `plot-roc` to plot these data for one or several models.
+
+The usage is the following : you compute the data for every single model with the command below. The data will be save under `roc.pkl` in the prediction directory.
+
+```
+./err_analysis roc -i path/to/model's/prediction/dir
+```
+
+Then you call the second function and point at every model's `roc.pkl`.
+
+```
+./err_analysis plot-roc -i path/to/model1's/prediction/dir -i path/to/model2's/prediction/dir -i path/to/model3's/prediction/dir --save-name "3models"
+```
+
