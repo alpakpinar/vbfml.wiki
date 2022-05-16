@@ -91,3 +91,7 @@ Then you call the second function and point at every model's `roc.pkl` with `-i`
 ./err_analysis plot-roc -i path/to/model1's/prediction/dir -i path/to/model2's/prediction/dir -i path/to/model3's/prediction/dir --save-name "3models"
 ```
 
+### comparison with simple cut
+
+In order to appreciate the performance of the model, the code allows to plot 2 additional roc curves on top of the model associated to simple cuts on `mjj` and `detajj`. When using `plot-roc` function, add the option `--simple-cut` to display the 2 curves. The distribution of `mjj` and `detajj` will also be saved.
+
