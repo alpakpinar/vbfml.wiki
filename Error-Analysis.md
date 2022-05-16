@@ -85,7 +85,7 @@ The usage is the following : you compute the data for every single model with th
 ./err_analysis roc -i path/to/model's/prediction/dir
 ```
 
-Then you call the second function and point at every model's `roc.pkl`.
+Then you call the second function and point at every model's `roc.pkl` with `-i`.
 
 ```
 ./err_analysis plot-roc -i path/to/model1's/prediction/dir -i path/to/model2's/prediction/dir -i path/to/model3's/prediction/dir --save-name "3models"
