@@ -19,6 +19,12 @@ To preprocess all the root files from a directory, `rotate-all` can be applied t
 ./preprocess_image.py rotate-all -i /path/to/dir/with/root/files/
 ```
 
+### Use of preprocessed images for training 
+
+In order to use the new preprocessed images for the CNN, adjust in `config/convolutional_model.yml` the `features` to `JetImage_pixels_preprocessed`. Then just point to the good directory with preprocessed root files when training, analyzing ... . 
+
+Every model as `feature.pkl` file quoting if normal or preprocessed images where used. All other function are looking at this file to know what kind of images to read (so no need to clarify anything in the `config/convolutional_model.yml` later on).
+
 ## Plot images
 
 To see the result for a given kind of event, the function `plot-rotation` allow to plot images before and after preprocessing. The function is called by pointing with `-i` to the newly preprocessed root files :
