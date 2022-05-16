@@ -73,7 +73,7 @@ The function `compare-hist` allows to plot simultaneously multiple training loss
 
 `-n` or `--number-epochs` tells how many epochs you want to plot starting from the end. In the example above, the plot contains the five last epochs of the 3 models. The default value is 10 epochs.
 
-The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s` or `--save-names` is optional.
+The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s` or `--save-name` is optional.
 
 ## Plotting ROC Curve 
 
