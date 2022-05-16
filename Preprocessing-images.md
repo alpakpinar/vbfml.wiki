@@ -63,3 +63,11 @@ The process can be quite long, especially on big root files (~an hour per 100'00
 - `--start (int)` say where to start reading in the root file (default = 0)
 - `--stop (int)` say where to end reading in the root file (default = last image)
 
+### MET distribution plot
+
+`plot-met` reads a directory with pkl files produced from `check-met` to plot the MET distribution for normal and preprocessed images. The differences of the two is also plotted as an histogram. 
+
+```
+./preprocess_image.py plot-met -i /path/to/dir/with/met/pkl/files/
+```
+
