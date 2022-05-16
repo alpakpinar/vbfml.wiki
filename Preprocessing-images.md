@@ -36,7 +36,11 @@ A few option :
 
 ### plot images from all dataset
 
-The function `plot-rotation-all` use iteratively `plot-rotation`
+The function `plot-rotation-all` use iteratively `plot-rotation` over all root files from a directory, to directly produce 5 random pairs of images from all kind of events.
+
+```
+./preprocess_image.py plot-rotation-all -i /path/to/the/directory/with/preprocessed/root/file/
+```
 
 
 ## Check MET conservation 
