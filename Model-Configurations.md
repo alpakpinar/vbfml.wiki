@@ -23,6 +23,6 @@ The `.yml` files contain several mandatory parameters, and these **cannot** be r
 | shuffle    | Whether to shuffle the data (recommended to be `true`). Must be included in both "training_parameters" and "validation_parameters" |
 | weight_expression | The mathematical expression for event weight. Recommended value is `weight_total*xs/sumw` |
 | features | List of features to use in training |
-| arch_parameters | Architecture parameters to use for the model. The parameters here depend on the type of model and see the model functions [here](https://github.com/alpakpinar/vbfml/blob/main/vbfml/models.py) for parameter names. |
+| arch_parameters | Architecture parameters to use for the model, such as the number of layers and nodes. The parameters here depend on the type of model and see the model functions [here](https://github.com/alpakpinar/vbfml/blob/main/vbfml/models.py) for parameter names. |
 
 It is recommended to examine the `dense_model.yml` and `convolutional_model.yml` configuration files for more details.  
