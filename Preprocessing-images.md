@@ -30,15 +30,15 @@ Every model as `feature.pkl` file quoting if normal or preprocessed images where
 To see the result for a given kind of event, the function `plot-rotation` allow to plot images before and after preprocessing. The function is called by pointing with `-i` to the newly preprocessed root files :
 
 ```
-./preprocess_image.py plot-rotation -i /path/to/preprocessed/root/file/
+./preprocess_image.py plot-rotation -i /path/to/preprocessed/root/file/ 
 ```
 
 The code will produce 5 pairs (w/o preprocessing) of images picked randomly among the root files. 
 
 A few option :
-- `--num-events` with an int let choose the number of pairs plotted.
-- `--ievent` with an int let specify which single image is plotted.
-- `-n` or `--name-save` change the name of the directory where the images will be saved.
+- `--num-events (int)` let choose the number of pairs plotted.
+- `--ievent (int)` let specify which single image is plotted.
+- `-n (str)` or `--name-save (str)` change the name of the directory where the images will be saved.
 
 ### plot images from all dataset
 
@@ -49,8 +49,17 @@ The function `plot-rotation-all` use iteratively `plot-rotation` over all root f
 ```
 
 
-## Check MET conservation 
+## Check preprocessing 
 
+Several small check can be done to ensure the accuracy of the preprocessing. The function `check-met` compute the Missing Transverse Energy of an event from both normal and preprocessed images in order to check MET conservation. The new images are check one by one through this process and allows to spot any bug. 
 
+```
+./preprocess_image.py check-met -i /path/to/root/file/ 
+```
 
-usage : config files ! 
+An message error will raise if any mismatching and all MET will be saved in pkl file. 
+
+The process can be quite long, especially on big root files (~an hour per 100'000 images). Therefore 2 options can be used to split the job :
+- `--start (int)` say where to start reading in the root file (default = 0)
+- `--stop (int)` say where to end reading in the root file (default = last image)
+
