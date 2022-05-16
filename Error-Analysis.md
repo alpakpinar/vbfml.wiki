@@ -61,45 +61,44 @@ The `err_analysis` script can also be used to run the pre-trained model on a ful
 ```
 In this example, since `-s validation` is given to the script, model will be run on the validation set. 
 
-## Comparing loss/accuracy for different models
+## Comparing Loss/Accuracy For Different Models
 
-The function `compare-hist` allow to plot simultaneously multiple training loss, accuracy loss and validation in order to compare performance between models. You can call as many model as wanted by the use of multiple `-i`. The function will compare the last epochs of the training. A general command line looks like this for 3 different models: 
+The function `compare-hist` allows to plot simultaneously multiple training loss, accuracy loss and validation in order to compare performance between models. You can call as many models as wanted by the use of `-i` option with multiple directories. The function will compare the last epochs of different trainings. A general command line looks like this for 3 different models: 
 
 ``` 
 ./err_analysis compare-hist -i /path/to/model1 -i /path/to/model2 -i /path/to/model3 -n 5 --save-name "3models"
 ```
 
-`-i` should give the path to the model were the `history.pkl` file is. 
+`-i` should give the path to the model directory were the `history.pkl` file is. 
 
 `-n` or `--number-epochs` tells how many epochs you want to plot starting from the end. In the example above, the plot contains the five last epochs of the 3 models. The default value is 10 epochs.
 
-The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s`or `--save-names` is optional.
+The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s` or `--save-names` is optional.
 
-## ROC curve 
+## Plotting ROC Curve 
 
-The code allow to plot ROC curve (and AUC) of a model out of the selected events from `predict` function. You can plot several roc curve in the same graph in order to compare them. For that purpose, 2 functions are implemented : `roc` to compute the roc data for one model and `plot-roc` to plot these data for one or several models.
+The code allows to plot ROC curve (and computes area under curve, AUC) of a model out of the selected events from `predict` function. You can plot several ROC curves in the same graph in order to compare them. For that purpose, 2 functions are implemented: `roc` to compute the ROC data for one model and `plot-roc` to plot this data for one or several models.
 
-The usage is the following : you compute the data for every single model with the command below. The data will be save under `roc.pkl` in the prediction directory.
+The usage is the following: You compute the data for every single model with the command below. The data will be save under `roc.pkl` in the prediction directory.
 
 ```
-./err_analysis roc -i path/to/model's/prediction/dir
+./err_analysis roc -i path/to/prediction/dir/of/model
 ```
 
 Then you call the second function and point at every model's `roc.pkl` with `-i`.
 
 ```
-./err_analysis plot-roc -i path/to/model1's/prediction/dir -i path/to/model2's/prediction/dir -i path/to/model3's/prediction/dir --save-name "3models"
+./err_analysis plot-roc -i path/to/prediction/dir/of/model1 -i path/to/prediction/dir/of/model2 -i path/to/prediction/dir/of/model3 --save-name "3models"
 ```
 
-### comparison with simple cut
+### Comparison With A Simple Cut
 
-In order to appreciate the performance of the model, the code allows to plot 2 additional roc curves on top of the model associated to simple cuts on `mjj` and `detajj`. When using `plot-roc` function, add the option `--simple-cut` to display the 2 curves. The distribution of `mjj` and `detajj` according to their true label will also be saved.
+In order to appreciate the performance of the model, the code allows to plot 2 additional ROC curves on top of the model associated to simple cuts on `mjj` and `detajj`. When using `plot-roc` function, add the option `--simple-cut` to display the 2 curves. The distribution of `mjj` and `detajj` according to their true label will also be saved.
 
+## Score Correlation With Feature Variables
 
-## Score correlation with features variables
-
-To have a sight of what the model is learning, the function `plot-correl` displays the scatter correlation plot of the score with several features variables of interest. A summary table of the Pearson correlation between scores and these features is also computed. The command line needs to point with `-i` to the `predict_cache.pkl` from `predict` function : 
+To have a sight of what the model is learning, the function `plot-correl` displays the scatter correlation plot of the score with several features variables of interest. A summary table of the Pearson correlation between scores and these features is also computed. The command line needs to point with `-i` to the `predict_cache.pkl` from `predict` function: 
 
 ```
-./err_analysis plot-correl -i /path/to/model's/predictions/dir/
+./err_analysis plot-correl -i /path/to/predictions/dir/of/model
 ```
