@@ -98,3 +98,8 @@ In order to appreciate the performance of the model, the code allows to plot 2 a
 
 ## Score correlation with features variables
 
+To have a sight of what the model is learning, the function `plot-correl` displays the scatter correlation plot of the score with several features variables of interest. A summary table of the Pearson correlation between scores and these features is also computed. The command line needs to point with `-i` to the `predict_cache.pkl` from `predict` function : 
+
+```
+./err_analysis plot-correl -i /path/to/model's/predictions/dir/
+```
