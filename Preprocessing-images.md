@@ -23,7 +23,7 @@ To preprocess all the root files from a directory, `rotate-all` can be applied t
 
 In order to use the new preprocessed images for the CNN, adjust in `config/convolutional_model.yml` the `features` to `JetImage_pixels_preprocessed`. Then just point to the good directory with preprocessed root files when training, analyzing ... . 
 
-Every model as `feature.pkl` file quoting if normal or preprocessed images where used. All other function are looking at this file to know what kind of images to read (so no need to clarify anything in the `config/convolutional_model.yml` later on).
+Every model as a `feature.pkl` file quoting if normal or preprocessed images were used. All other function are looking at this file to know what kind of images to read (so no need to clarify anything in the `config/convolutional_model.yml` later on).
 
 ## Plot images
 
