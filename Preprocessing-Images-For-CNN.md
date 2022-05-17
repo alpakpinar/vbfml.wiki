@@ -55,10 +55,10 @@ The function `plot-rotation-all` use iteratively `plot-rotation` over all root f
 Several small checks can be done to ensure the accuracy of the preprocessing. The function `check-met` compute the Missing Transverse Energy (MET) of an event from both normal and preprocessed images in order to check that MET is conserved during the rotation. The new images can be checked one by one through this process and this allows to spot any bug in the rotation. 
 
 ```
-./preprocess_image.py check-met -i /path/to/root/file/ 
+./preprocess_image.py check-met -i /path/to/processed/root/file/ 
 ```
 
-An error message will be raised with any mismatching and all MET values will be saved in a pkl file. 
+Please note that the ROOT file specified with `-i` **must** be an output of the `rotate` command, so that it contains both the regular pixels and the rotated pixels. An error message will be raised with any mismatching and all MET values will be saved in a pkl file. 
 
 The process can be quite long, especially on big root files (~an hour per 100000 images). Therefore 2 options can be used to split the job:
 - `--start (int)` say where to start reading in the root file (default = 0)
