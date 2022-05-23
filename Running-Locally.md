@@ -12,9 +12,9 @@ Using the model configurations under `config` directory, use the `setup` command
 
 ```
 cd vbfml/scripts
-./train.py -d /path/to/training/dir setup --model-config /path/to/model_config.yml
+./train.py -d /path/to/training/dir setup --input-dir /path/to/input/dir/with/root/files -m /path/to/model_config.yml
 ```
-The configuration file, which specifies the model architecture and training parameters (e.g. batch size), is passed via the `--model-config` command line parameter. The available model configuration `yml` files can be found under the `config` directory. The `setup` command will save the training and validation datasets, together with the compiled model to the specified `/path/to/training/dir`.
+The configuration file, which specifies the model architecture and training parameters (e.g. batch size), is passed via the `--model-config` command line parameter (or the shorter option, `-m`). The available model configuration `yml` files can be found under the `config` directory.  The `--input-dir` option specifies the path to the directory where the input ROOT files are located. The `setup` command will save the training and validation datasets, together with the compiled model to the specified `/path/to/training/dir`.
 
 ### Running the Training
 
