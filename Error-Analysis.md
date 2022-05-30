@@ -71,6 +71,8 @@ The function `compare-hist` allows to plot simultaneously multiple training loss
 
 `-i` should give the path to the model directory were the `history.pkl` file is. 
 
+`-i` can also point to a directory with several models and by the use of the flag `--is-parent`, the function will compare the full directory.
+
 `-n` or `--number-epochs` tells how many epochs you want to plot starting from the end. In the example above, the plot contains the five last epochs of the 3 models. The default value is 10 epochs.
 
 The plots will be save next to the first model called under the name "comparison_{save_name}" ("comparison_3models" in our example). `-s` or `--save-name` is optional.
@@ -102,3 +104,27 @@ To have a sight of what the model is learning, the function `plot-correl` displa
 ```
 ./err_analysis plot-correl -i /path/to/predictions/dir/of/model
 ```
+
+## Plotting distribution after a cut 
+
+`cut-and-plot` allows to plot the distributions of the result of a prediction along a given variable, after that a cut was applied along another variable. For instance, it is possible to look at the score distribution with a cut of 700GeV on `mjj`. The plot displays 3 different density distributions : vbfh signal, EWK bkg and QCD bkg.
+
+```
+./err_analysis cut-and-plot -i /path/to/predictions/dir/of/model -c "cut-variable" -t cut-value -p "plot-variable"
+```
+
+`-i` point to the `predict_cache.pkl` from `predict` function.
+
+`-c` or `--cut-variable` give a string with the name of variable to cut on. `-t` or `--threshold` is the value of the cut as an float. ('mjj' and cut at 0 by default)
+
+`-p` or `--plot-variable` is a string for the name of the variable on which the distribution will be plotted. ('score' by default )
+
+By default, the 3 distribution will be shown, but you can specify channels you want with `-d` or `--datasets` plus the name of the channel with this syntax : 'qcd_v', 'ewk_v', 'vbf_h'
+
+Here is an example for the use of this function
+
+```
+./err_analysis cut-and-plot -i /path/to/predictions/dir/of/model -c "mjj" -t 700  -p "score" -d "vhf_h" -d "ewk_v" -s "test_ewk_vbfh_only"
+```
+
+The EWK bkg and VBFH signal score distribution are plotted with only events passing the cut `mjj > 700 GeV`. The plot will be save as `score_density_cut_mjj_700_test_ewk_vbfh_only`.
