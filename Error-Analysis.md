@@ -127,4 +127,4 @@ Here is an example for the use of this function
 ./err_analysis cut-and-plot -i /path/to/predictions/dir/of/model -c "mjj" -t 700  -p "score" -d "vhf_h" -d "ewk_v" -s "test_ewk_vbfh_only"
 ```
 
-The EWK bkg and VBFH signal score distribution are plotted with only events passing the cut `mjj > 700 GeV`. The plot will be save as `score_density_cut_mjj_700_test_ewk_vbfh_only`.
+The EWK bkg and VBFH signal score distribution are plotted with only events passing the cut `mjj > 700 GeV`. The plot will be save as `score_density_cut_mjj_700_test_ewk_vbfh_only.pdf`.
