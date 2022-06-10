@@ -1,6 +1,6 @@
 Using the `stack_plot.py` script, a stack plot of different processes can be produced using the input ROOT files. The stack plot can be created in two ways:
 
-- Applying the analysis weights only (i.e. `total_weight * xs / sumw`), this is what is being used in analyses.
+- Applying the analysis weights only (i.e. `total_weight * xs / sumw`), this is what is being used in analysis.
 - Applying the normalization together with the analysis weights, this additional normalization is done before feeding data into the neural network to balance the classes.
 
 ## Fill Histograms
